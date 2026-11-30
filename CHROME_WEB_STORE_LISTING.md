@@ -6,29 +6,31 @@ eBay Keyword Filter
 
 ## Short description
 
-Filter eBay search listings by requiring every search term to match the title.
+Filter eBay search listings by title keywords and optional seller feedback thresholds.
 
 ## Detailed description
 
-**See the eBay results you actually searched for.** eBay Keyword Filter automatically hides search-result listings whose titles do not match every term in your search phrase.
-
-When you are looking for a specific part number, connector, component, or product, broad and loosely related results can make the right item difficult to find. This extension reduces that noise by checking listing titles against your search terms.
+**See the eBay results you actually searched for.** eBay Keyword Filter automatically hides search-result listings whose titles do not match every term in your search phrase. Optional seller filters let you hide sellers with too few feedback entries or a low positive-feedback percentage.
 
 **Features**
 - **Standard matching:** every search term is required; partial word matches are allowed.
 - **Strict matching:** every search term must match a complete title token.
 - **Part-number friendly:** punctuation such as hyphens and underscores is normalized as a separator.
+- **Seller feedback score filter:** optionally hide sellers below a configurable feedback-count threshold (default 100).
+- **Positive feedback filter:** independently hide sellers below a configurable positive-feedback percentage (default 98%).
+- **Independent controls:** enable either seller criterion, both, or neither.
 - **Live filtering:** newly loaded listings are checked automatically.
 - **Temporary reveal:** click the floating hidden-count control to show all filtered listings, then click again to hide them.
-- **Local processing:** search phrases and listing titles are checked in your browser and are not sent to a developer server.
+- **Local processing:** search phrases, listing titles, and seller feedback text are checked in your browser and are not sent to a developer server.
 
 **How to use**
 1. Search on a supported eBay site.
 2. Click the eBay Keyword Filter icon in Chrome.
-3. Enable filtering and choose Standard or Strict mode.
-4. Use the floating status control to temporarily reveal filtered listings if needed.
+3. Enable title filtering and choose Standard or Strict mode.
+4. Optionally enable either or both seller filters and set their minimum thresholds.
+5. Use the floating status control to temporarily reveal filtered listings if needed.
 
-**Important:** Filtering is based on listing titles only. The extension does not inspect full descriptions, item specifics, images, or seller details. Matching is literal after normalization; it does not understand synonyms or product compatibility. Hidden listings are not deleted.
+Seller feedback is read only from information displayed in each search-result card. The extension does not open seller profiles or make additional network requests. If seller information is missing or unrecognized, that seller is not hidden by the unknown criterion.
 
 Supported search pages: eBay.com, eBay.de, eBay.co.uk, eBay.ca, eBay.com.au, eBay.fr, eBay.it, eBay.es, eBay.nl, eBay.at, and eBay.ch.
 
@@ -42,20 +44,16 @@ English
 
 ## Single-purpose description
 
-Filter eBay search-result listings by comparing the search query with each listing title and hiding titles that do not meet the selected matching rule.
+Filter eBay search-result listings by comparing search terms with listing titles and optionally applying seller feedback thresholds.
 
 ## Permission justification
 
-- `storage`: saves the user's enabled/disabled setting and selected matching mode using Chrome Storage Sync.
-- Site access / content script matches: required to read the eBay search query and listing titles, then hide non-matching result cards on supported eBay search pages.
+- `storage`: saves the user's filter preferences using Chrome Storage Sync.
+- Site access / content script matches: required to read the eBay search query, listing titles, and seller feedback information displayed on supported eBay search pages.
 
 ## Remote code
 
 No. Executable code is included in the submitted package; the extension does not load or execute remote code.
-
-## Data use disclosure guidance
-
-The extension locally processes the search query and listing titles on supported eBay search pages. It stores only filter preferences in Chrome Storage Sync. Review the current Chrome Web Store data-use definitions carefully before certifying.
 
 ## Before submitting
 
@@ -65,10 +63,10 @@ The extension locally processes the search query and listing titles on supported
 - Complete the Privacy practices and Distribution sections in the Developer Dashboard.
 - Upload the ZIP from the tested release and submit it for review.
 
-## Suggested release notes (version 1.2.0)
+## Suggested release notes (version 1.3.0)
 
-- Added Standard and Strict matching modes; every query term is required in both.
-- Improved part-number matching by normalizing punctuation as separators.
-- Retained short terms, numbers, and alphanumeric fragments.
-- Added a clickable status control to temporarily reveal filtered listings.
-- Migrated previous matching-mode settings to Standard.
+- Added independent seller feedback-count and positive-feedback filters.
+- Added configurable minimum thresholds (default 100 feedback entries and 98% positive).
+- Added local parsing for compact feedback counts such as 31.8K.
+- Integrated seller filtering with the floating show-all control.
+- Seller data remains local; no seller-profile requests are made.
