@@ -4,28 +4,29 @@
 
 ## Summary
 
-eBay Keyword Filter filters eBay search results by comparing the current search phrase with listing titles. Search phrases and listing titles are processed locally in your browser. The extension does not transmit this information to the developer or to third parties.
+eBay Keyword Filter filters eBay search results by comparing the current search phrase with listing titles and, when enabled, seller feedback information displayed in listing cards. This information is processed locally in your browser. The extension does not transmit it to the developer or to third parties.
 
 ## Information processed
 
 On supported eBay search-result pages, the extension reads:
 - The search phrase in the page URL (`_nkw` or `_q`), using a search field only as a fallback.
 - Listing titles displayed on the search-results page.
-- Your preferences: whether filtering is enabled and which matching mode is selected.
+- Seller feedback count and positive-feedback percentage displayed in listing cards, when available.
+- Your preferences: title-filter settings, seller-filter enablement, and seller thresholds.
 
-The extension uses this information only to determine which listing cards to hide or temporarily reveal.
+The extension uses this information only to determine which listing cards to hide or temporarily reveal. It does not open seller profiles or make additional network requests to retrieve seller information.
 
 ## Storage
 
-The extension uses Chrome's `storage` API to save the enabled/disabled preference and matching mode. Chrome may synchronize these preferences according to your Chrome Sync settings. The extension does not maintain its own account or remote database.
+The extension uses Chrome's `storage` API to save filter preferences. Chrome may synchronize these preferences according to your Chrome Sync settings. The extension does not maintain its own account or remote database.
 
 ## Sharing and sale
 
-The extension does not sell, rent, share, or transfer the search phrases, listing titles, or preferences to the developer, analytics providers, advertisers, or data brokers.
+The extension does not sell, rent, share, or transfer search phrases, listing titles, seller feedback text, or preferences to the developer, analytics providers, advertisers, or data brokers.
 
 ## Data retention and control
 
-Preferences remain in Chrome storage until changed, cleared, or removed when the extension is uninstalled. Search phrases and listing titles are not saved by the extension. You can disable filtering from the extension popup at any time.
+Preferences remain in Chrome storage until changed, cleared, or removed when the extension is uninstalled. Search phrases, listing titles, and seller feedback text are not saved by the extension. You can disable title filtering and seller filters from the extension popup at any time.
 
 ## Children's privacy
 
