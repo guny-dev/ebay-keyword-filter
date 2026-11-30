@@ -9,7 +9,7 @@
 <body>
   <main>
     <h1>eBay Keyword Filter</h1>
-    <label class="toggle"><input id="enabled" type="checkbox"><span>Enable filtering</span></label>
+    <label class="toggle"><input id="enabled" type="checkbox"><span>Enable title filtering</span></label>
     <fieldset>
       <legend>Matching mode</legend>
       <label><input type="radio" name="mode" value="standard"> Standard — partial word match</label>
@@ -20,6 +20,28 @@
       (for example, “3” matches “3S”); Strict requires a complete word match.
       Punctuation such as hyphens is treated as a separator.
     </p>
+
+    <section class="seller-filters" aria-labelledby="seller-heading">
+      <h2 id="seller-heading">Seller reliability</h2>
+      <label class="filter-toggle">
+        <input id="sellerFeedbackEnabled" type="checkbox">
+        <span>Hide sellers with low feedback score</span>
+      </label>
+      <label class="threshold">
+        <span>Minimum feedback score</span>
+        <input id="sellerFeedbackThreshold" type="number" min="0" max="1000000000" step="1" inputmode="numeric">
+      </label>
+
+      <label class="filter-toggle">
+        <input id="sellerPositiveEnabled" type="checkbox">
+        <span>Hide sellers with low positive feedback</span>
+      </label>
+      <label class="threshold">
+        <span>Minimum positive feedback (%)</span>
+        <input id="sellerPositiveThreshold" type="number" min="0" max="100" step="0.1" inputmode="decimal">
+      </label>
+      <p class="hint">Each seller filter works independently. Listings with unavailable seller data are not hidden by that criterion.</p>
+    </section>
     <div id="saved" aria-live="polite"></div>
   </main>
   <script src="popup.js"></script>
