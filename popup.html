@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>eBay Keyword Filter</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main>
+    <h1>eBay Keyword Filter</h1>
+    <label class="toggle"><input id="enabled" type="checkbox"><span>Enable filtering</span></label>
+    <fieldset>
+      <legend>Matching rule</legend>
+      <label><input type="radio" name="mode" value="all"> Match all keywords (strict)</label>
+      <label><input type="radio" name="mode" value="any"> Match any keyword</label>
+    </fieldset>
+    <p class="hint">By default, a listing stays visible only when its title contains every meaningful word from your search query. Changes apply immediately.</p>
+    <div id="saved" aria-live="polite"></div>
+  </main>
+  <script src="popup.js"></script>
+</body>
+</html>

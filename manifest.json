@@ -1,0 +1,31 @@
+{
+  "manifest_version": 3,
+  "name": "eBay Keyword Filter",
+  "version": "1.1.0",
+  "description": "Hide eBay search results that do not contain your chosen keywords.",
+  "permissions": ["storage"],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.ebay.com/sch/*", "https://www.ebay.de/sch/*", "https://www.ebay.co.uk/sch/*", "https://www.ebay.ca/sch/*", "https://www.ebay.com.au/sch/*", "https://www.ebay.fr/sch/*", "https://www.ebay.it/sch/*", "https://www.ebay.es/sch/*", "https://www.ebay.nl/sch/*", "https://www.ebay.at/sch/*", "https://www.ebay.ch/sch/*"
+      ],
+      "js": ["content.js"],
+      "css": ["content.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "eBay Keyword Filter",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  }
+}

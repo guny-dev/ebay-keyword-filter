@@ -1,0 +1,7 @@
+.ekf-hidden { display: none !important; }
+#ekf-status {
+  position: fixed; right: 18px; bottom: 18px; z-index: 2147483647;
+  background: #222; color: #fff; padding: 9px 13px; border-radius: 8px;
+  font: 12px/1.4 Arial, sans-serif; box-shadow: 0 2px 12px #0004;
+  opacity: .92; pointer-events: none;
+}
