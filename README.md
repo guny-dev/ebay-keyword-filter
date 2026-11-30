@@ -31,6 +31,8 @@ Both filters are disabled by default. You can enable either one or both. When bo
 
 Seller data is read from the seller-information area in the listing card. The extension does not open seller profiles or make extra network requests. Counts such as `31.8K` and `1,070,043` are normalized before comparison. If a value is missing or cannot be parsed, that criterion does not hide the listing.
 
+**View-mode note:** seller reliability filters currently work in **List view**. In **Gallery view**, eBay does not display seller feedback information in the listing cards, so the extension cannot evaluate seller thresholds there. Those listings remain visible by design; the extension does not guess missing values or fetch seller profiles.
+
 ## Floating status control
 
 The status control in the lower-right corner shows how many listings are hidden by any active filter. Click it to temporarily reveal all filtered listings; click again to hide them. This does not disable filtering or change preferences. Newly loaded listings are still evaluated. Changing the search phrase resets the temporary reveal state.
@@ -46,5 +48,5 @@ Search-result pages on eBay.com, eBay.de, eBay.co.uk, eBay.ca, eBay.com.au, eBay
 ## Limitations
 
 - Title matching is literal after normalization; it does not understand synonyms, semantics, or product compatibility.
-- Seller filtering depends on eBay exposing feedback information in the result card and on the extension recognizing the relevant markup. Unknown seller data is not treated as zero.
+- Seller filtering depends on eBay exposing feedback information in the result card and on the extension recognizing the relevant markup. It is currently supported in List view; Gallery view omits seller feedback information, so seller filters have no effect there. Unknown seller data is not treated as zero.
 - eBay may change its page structure or localized text, requiring selector and parser maintenance.
