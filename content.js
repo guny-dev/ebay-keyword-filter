@@ -11,6 +11,8 @@
     '.s-item__seller-info',
     '.s-item__seller-info-list',
     '.s-card__seller-info',
+    // Current eBay search-result cards expose seller metrics in this attributes row.
+    '.su-card-container__attributes__secondary .s-card__attribute-row',
     '[data-testid*="seller"]',
     '[class*="seller-info"]',
     '[class*="sellerInfo"]'
