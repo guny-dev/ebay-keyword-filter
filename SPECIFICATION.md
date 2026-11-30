@@ -96,6 +96,8 @@ Extract these two independent values:
 - **Feedback score**: total feedback count in parentheses.
 - **Positive feedback**: percentage followed by the word “positive”.
 
+The currently verified eBay markup exposes this information in List view: the seller row is contained in `.su-card-container__attributes__secondary` and `.s-card__attribute-row`. In Gallery view, seller feedback information is not displayed in listing cards. Seller filters therefore cannot evaluate Gallery view cards; their seller metrics remain unknown and the cards stay visible (fail-open). This is expected behavior, not a filtering error.
+
 Do not open seller profiles or make additional network requests to retrieve seller information. No seller-profile scraping, background lookups, or external services are required for this feature. If the values are not available in the listing card, treat them as unknown.
 
 The parser must be resilient to harmless differences in whitespace, punctuation, element nesting, and localized number formatting. It must not mistake listing prices, item quantities, or unrelated numbers elsewhere in the card for seller feedback data. Prefer the seller-information element/container and its associated text rather than searching the entire card indiscriminately.
