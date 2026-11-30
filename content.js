@@ -83,20 +83,24 @@
     if (typeof raw !== 'string') return null;
     const value = raw.trim().replace(/[\u00a0\u202f\s]/g, '');
     const compact = value.match(/^([0-9]+(?:[.,][0-9]+)?)\s*([kKmM])?$/);
-    if (!compact) return null;
-
-    const suffix = compact[2]?.toLowerCase();
-    let numeric;
-    if (suffix) {
-      // With K/M suffixes, comma or period is a decimal separator (e.g. 31,8K).
-      numeric = Number(compact[1].replace(',', '.'));
-      numeric *= suffix === 'k' ? 1000 : 1000000;
-    } else {
-      // Unsuffixed values are counts; punctuation is treated as a grouping separator.
-      numeric = Number(compact[1].replace(/[.,]/g, ''));
+    if (compact) {
+      const suffix = compact[2]?.toLowerCase();
+      let numeric;
+      if (suffix) {
+        // With K/M suffixes, comma or period is a decimal separator (e.g. 31,8K).
+        numeric = Number(compact[1].replace(',', '.'));
+        numeric *= suffix === 'k' ? 1000 : 1000000;
+      } else {
+        numeric = Number(compact[1]);
+      }
+      if (!Number.isFinite(numeric) || numeric < 0) return null;
+      return Math.round(numeric);
     }
-    if (!Number.isFinite(numeric) || numeric < 0) return null;
-    return Math.round(numeric);
+
+    // Unsuffixed grouped counts such as 1,070,043 or 1.070.043.
+    if (!/^[0-9]{1,3}(?:[.,][0-9]{3})+$/.test(value)) return null;
+    const numeric = Number(value.replace(/[.,]/g, ''));
+    return Number.isSafeInteger(numeric) && numeric >= 0 ? numeric : null;
   }
 
   function parsePositivePercent(raw) {
