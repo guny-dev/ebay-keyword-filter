@@ -1,6 +1,6 @@
 # eBay Keyword Filter
 
-A Chrome extension that hides eBay search-result cards when their titles do not contain the keywords from your search query.
+A Chrome Manifest V3 extension that filters eBay search results by checking every search term against each listing title.
 
 ## Install locally
 
@@ -9,27 +9,39 @@ A Chrome extension that hides eBay search-result cards when their titles do not 
 3. Turn on **Developer mode**.
 4. Click **Load unpacked**.
 5. Select the extracted `ebay-keyword-filter` folder.
-6. Open or refresh an eBay search results page.
+6. Open or refresh an eBay search-results page.
+
+## Matching modes
+
+Both modes require **every** search term to match the listing title:
+
+- **Standard** — each normalized query term may match part of a title token. For example, `Meta Quest 3` also matches `Meta Quest 3S`.
+- **Strict** — each normalized query term must match a complete title token. For example, `Meta Quest 3` matches `Meta Quest 3 512GB`, but not `Meta Quest 3S 128GB`.
+
+Matching is case-insensitive. Punctuation is normalized as a separator, so `10122859-009LF`, `10122859 009LF`, and `10122859_009LF` are equivalent. A different suffix such as `010LF` does not match `009LF`. Short terms, numbers, and alphanumeric part-number fragments are retained; there are no stop words or minimum token length.
+
+## Floating status control
+
+The status control in the lower-right corner shows how many listings are filtered out. Click it to temporarily reveal all filtered listings; click again to hide them. This does not disable filtering or change preferences. Newly loaded listings are still evaluated. Changing the search phrase resets the temporary reveal state.
 
 ## How it works
 
-- The extension reads the search phrase from eBay's `_nkw` or `_q` URL parameter.
-- In the default **Match all keywords** mode, a listing remains visible only if its title contains every meaningful keyword from the query.
-- **Match any keyword** keeps a listing when its title contains at least one keyword.
-- Filtering is reapplied when eBay dynamically loads more listings.
-- Listings are hidden, not deleted. Turning filtering off restores them.
-- Your settings are stored with Chrome Sync Storage.
+- Reads the search phrase from the eBay `_nkw` or `_q` URL parameter, with the page search field as a fallback.
+- Checks listing titles only; it does not inspect descriptions, item specifics, images, or seller information.
+- Keeps listing cards in the DOM and hides non-matching cards with CSS.
+- Reapplies filtering when eBay dynamically loads or updates listings and when the URL changes during in-page navigation.
+- Stores the enabled state and matching mode with Chrome Sync Storage. Previous mode values are migrated to Standard.
 
 ## Privacy
 
-The extension processes the search phrase and listing titles locally in the browser. It does not send this information to a developer-controlled server, use analytics, or include advertising. See `PRIVACY_POLICY.md`.
+The search phrase and listing titles are processed locally in your browser. The extension does not send this information to a developer-controlled server, use analytics, or include advertising. Preferences are stored with Chrome Sync Storage. See [PRIVACY_POLICY.md](PRIVACY_POLICY.md).
 
 ## Supported eBay sites
 
-The content script currently runs on search-result pages on eBay.com, eBay.de, eBay.co.uk, eBay.ca, eBay.com.au, eBay.fr, eBay.it, eBay.es, eBay.nl, eBay.at, and eBay.ch.
+Search-result pages on eBay.com, eBay.de, eBay.co.uk, eBay.ca, eBay.com.au, eBay.fr, eBay.it, eBay.es, eBay.nl, eBay.at, and eBay.ch.
 
 ## Limitations
 
-- Matching is based on the listing title, not the full description, item specifics, or seller information.
-- Keyword matching is normalized and case-insensitive; it is not semantic search and does not understand synonyms.
-- eBay may change its page structure. If listing cards are not detected on a future site layout, the extension may need an update.
+- Matching is based on listing titles, not descriptions, item specifics, images, or seller information.
+- Matching is literal after text normalization; it does not understand synonyms, semantics, or product compatibility.
+- eBay may change its page structure, requiring selector updates.
