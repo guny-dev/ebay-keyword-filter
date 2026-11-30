@@ -2,10 +2,18 @@ const enabled = document.getElementById('enabled');
 const radios = [...document.querySelectorAll('input[name="mode"]')];
 const saved = document.getElementById('saved');
 
-chrome.storage.sync.get({ enabled: true, mode: 'all' }, settings => {
-  enabled.checked = settings.enabled;
-  const selected = radios.find(radio => radio.value === settings.mode);
+function normalizeMode(value) {
+  return value === 'strict' ? 'strict' : 'standard';
+}
+
+chrome.storage.sync.get({ enabled: true, mode: 'standard' }, settings => {
+  enabled.checked = settings.enabled !== false;
+  const mode = normalizeMode(settings.mode);
+  const selected = radios.find(radio => radio.value === mode);
   if (selected) selected.checked = true;
+
+  // Migrate the previous "all"/"any" values to the new Standard default.
+  if (settings.mode !== mode) chrome.storage.sync.set({ mode });
 });
 
 enabled.addEventListener('change', () => {

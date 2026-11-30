@@ -1,7 +1,29 @@
 .ekf-hidden { display: none !important; }
+
 #ekf-status {
-  position: fixed; right: 18px; bottom: 18px; z-index: 2147483647;
-  background: #222; color: #fff; padding: 9px 13px; border-radius: 8px;
-  font: 12px/1.4 Arial, sans-serif; box-shadow: 0 2px 12px #0004;
-  opacity: .92; pointer-events: none;
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 2147483647;
+  max-width: min(420px, calc(100vw - 36px));
+  border: 0;
+  background: #222;
+  color: #fff;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font: 12px/1.4 Arial, sans-serif;
+  text-align: left;
+  box-shadow: 0 2px 12px #0004;
+  opacity: .94;
+  cursor: pointer;
+}
+
+#ekf-status:disabled {
+  cursor: default;
+  opacity: .82;
+}
+
+#ekf-status:focus-visible {
+  outline: 2px solid #3665f3;
+  outline-offset: 3px;
 }

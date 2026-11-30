@@ -1,32 +1,31 @@
 # Privacy Policy — eBay Keyword Filter
 
-**Last updated:** 17 November 2026
+**Last updated:** 30 November 2026
 
 ## Summary
 
-eBay Keyword Filter is a browser extension that filters eBay search results by comparing the search query with listing titles. The extension does not transmit browsing data or listing information to the developer or to any third party.
+eBay Keyword Filter filters eBay search results by comparing the current search phrase with listing titles. Search phrases and listing titles are processed locally in your browser. The extension does not transmit this information to the developer or to third parties.
 
 ## Information processed
 
-When an eBay search-results page is open, the extension reads:
+On supported eBay search-result pages, the extension reads:
+- The search phrase in the page URL (`_nkw` or `_q`), using a search field only as a fallback.
+- Listing titles displayed on the search-results page.
+- Your preferences: whether filtering is enabled and which matching mode is selected.
 
-- The search phrase present in the page URL (the `_nkw` or `_q` parameter), with a page search field used only as a fallback.
-- Listing titles displayed on that search-results page.
-- The extension preferences you select (filter enabled/disabled and matching mode).
-
-The search phrase and listing titles are processed locally in your browser to decide which listing cards to hide.
+The extension uses this information only to determine which listing cards to hide or temporarily reveal.
 
 ## Storage
 
-The extension uses Chrome's `storage` API to save your preferences. These settings may be synchronized by Chrome according to your Google account's Chrome Sync settings. The extension does not maintain its own account or remote database.
+The extension uses Chrome's `storage` API to save the enabled/disabled preference and matching mode. Chrome may synchronize these preferences according to your Chrome Sync settings. The extension does not maintain its own account or remote database.
 
 ## Sharing and sale
 
-We do not sell, rent, share, or transfer the information processed by the extension. The extension does not send it to the developer or to analytics, advertising, or data-broker services.
+The extension does not sell, rent, share, or transfer the search phrases, listing titles, or preferences to the developer, analytics providers, advertisers, or data brokers.
 
 ## Data retention and control
 
-Your preferences remain in Chrome storage until you change or clear them, or uninstall the extension. Search phrases and listing titles are not saved by the extension. You can disable filtering at any time from the extension popup.
+Preferences remain in Chrome storage until changed, cleared, or removed when the extension is uninstalled. Search phrases and listing titles are not saved by the extension. You can disable filtering from the extension popup at any time.
 
 ## Children's privacy
 
@@ -38,4 +37,4 @@ If the extension's data practices change, this policy will be updated before or 
 
 ## Contact
 
-For privacy questions, contact: **[ADD A PUBLIC SUPPORT EMAIL ADDRESS BEFORE PUBLISHING]**.
+For privacy questions, provide a monitored public support email address in the Chrome Web Store listing. Do not publish this policy with a placeholder contact address.
