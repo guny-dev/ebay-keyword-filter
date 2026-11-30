@@ -218,7 +218,7 @@ Migrate legacy mode values `"all"` and `"any"` to `"standard"`. Unknown mode val
 Content scripts are configured for search-result paths on:
 `ebay.com`, `ebay.de`, `ebay.co.uk`, `ebay.ca`, `ebay.com.au`, `ebay.fr`, `ebay.it`, `ebay.es`, `ebay.nl`, `ebay.at`, and `ebay.ch`.
 
-Seller parsing must be tolerant of markup and locale differences across these supported eBay sites. If the expected seller feedback data cannot be identified reliably on a particular page, treat it as unknown rather than guessing.
+Seller parsing must be tolerant of markup and locale differences across these supported eBay sites. If the expected seller feedback data cannot be identified reliably on a particular page or view mode, treat it as unknown rather than guessing. The currently verified markup supports seller filtering in List view; Gallery view does not expose seller feedback information in its listing cards and is therefore not supported for seller filtering unless eBay changes that markup.
 
 ## 12. Permissions and privacy
 
@@ -283,6 +283,8 @@ ebay-keyword-filter/
 30. The floating control counts and temporarily reveals cards hidden by seller filters as well as title filters.
 31. No seller-profile requests or additional network lookups are made.
 32. Existing title-filter preferences are preserved during upgrade.
+33. In List view, seller feedback data exposed in the seller-information area is parsed and enabled seller thresholds are applied.
+34. In Gallery view, where seller feedback information is not displayed in listing cards, seller metrics remain unknown and seller filters do not hide listings.
 
 ## 15. Known limitations
 
@@ -290,5 +292,6 @@ ebay-keyword-filter/
 - Seller filtering depends on eBay displaying seller feedback information in the search-result card and on the extension recognizing the relevant markup.
 - Missing or unrecognized seller information is treated as unknown and does not trigger hiding.
 - No seller-profile lookup, reputation history analysis, semantic matching, synonyms, compatibility inference, ranking, or sorting is performed.
+- Seller reliability filtering currently works in List view. Gallery view does not display seller feedback information in listing cards, so seller filters cannot evaluate those listings and leave them visible (fail-open).
 - eBay DOM and localized text changes may require selector/parser maintenance.
 - The behavior depends on eBay exposing the search phrase in the supported URL parameters or search field.
