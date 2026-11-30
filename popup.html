@@ -11,11 +11,15 @@
     <h1>eBay Keyword Filter</h1>
     <label class="toggle"><input id="enabled" type="checkbox"><span>Enable filtering</span></label>
     <fieldset>
-      <legend>Matching rule</legend>
-      <label><input type="radio" name="mode" value="all"> Match all keywords (strict)</label>
-      <label><input type="radio" name="mode" value="any"> Match any keyword</label>
+      <legend>Matching mode</legend>
+      <label><input type="radio" name="mode" value="standard"> Standard — partial word match</label>
+      <label><input type="radio" name="mode" value="strict"> Strict — whole word match</label>
     </fieldset>
-    <p class="hint">By default, a listing stays visible only when its title contains every meaningful word from your search query. Changes apply immediately.</p>
+    <p class="hint">
+      Every search term is required in both modes. Standard allows partial matches
+      (for example, “3” matches “3S”); Strict requires a complete word match.
+      Punctuation such as hyphens is treated as a separator.
+    </p>
     <div id="saved" aria-live="polite"></div>
   </main>
   <script src="popup.js"></script>
