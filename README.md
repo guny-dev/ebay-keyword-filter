@@ -1,6 +1,6 @@
 # eBay Keyword Filter
 
-A Chrome Manifest V3 extension that filters eBay search results by checking every search term against each listing title.
+A Chrome Manifest V3 extension that filters eBay search results by title keywords and optional seller feedback thresholds.
 
 ## Install locally
 
@@ -11,30 +11,33 @@ A Chrome Manifest V3 extension that filters eBay search results by checking ever
 5. Select the extracted `ebay-keyword-filter` folder.
 6. Open or refresh an eBay search-results page.
 
-## Matching modes
+## Title matching
 
 Both modes require **every** search term to match the listing title:
 
 - **Standard** — each normalized query term may match part of a title token. For example, `Meta Quest 3` also matches `Meta Quest 3S`.
 - **Strict** — each normalized query term must match a complete title token. For example, `Meta Quest 3` matches `Meta Quest 3 512GB`, but not `Meta Quest 3S 128GB`.
 
-Matching is case-insensitive. Punctuation is normalized as a separator, so `10122859-009LF`, `10122859 009LF`, and `10122859_009LF` are equivalent. A different suffix such as `010LF` does not match `009LF`. Short terms, numbers, and alphanumeric part-number fragments are retained; there are no stop words or minimum token length.
+Matching is case-insensitive. Punctuation is normalized as a separator, so `10122859-009LF`, `10122859 009LF`, and `10122859_009LF` are equivalent. Short terms, numbers, and alphanumeric part-number fragments are retained.
+
+## Seller reliability filters
+
+Two independent optional filters are available:
+
+- **Hide sellers with low feedback score** — hides a listing when the seller's displayed feedback count is strictly below the configured minimum. Default minimum: 100.
+- **Hide sellers with low positive feedback** — hides a listing when the displayed positive-feedback percentage is strictly below the configured minimum. Default minimum: 98%.
+
+Both filters are disabled by default. You can enable either one or both. When both are enabled, failing either known threshold is enough to hide a listing. A value exactly equal to its threshold passes.
+
+Seller data is read from the seller-information area in the listing card. The extension does not open seller profiles or make extra network requests. Counts such as `31.8K` and `1,070,043` are normalized before comparison. If a value is missing or cannot be parsed, that criterion does not hide the listing.
 
 ## Floating status control
 
-The status control in the lower-right corner shows how many listings are filtered out. Click it to temporarily reveal all filtered listings; click again to hide them. This does not disable filtering or change preferences. Newly loaded listings are still evaluated. Changing the search phrase resets the temporary reveal state.
-
-## How it works
-
-- Reads the search phrase from the eBay `_nkw` or `_q` URL parameter, with the page search field as a fallback.
-- Checks listing titles only; it does not inspect descriptions, item specifics, images, or seller information.
-- Keeps listing cards in the DOM and hides non-matching cards with CSS.
-- Reapplies filtering when eBay dynamically loads or updates listings and when the URL changes during in-page navigation.
-- Stores the enabled state and matching mode with Chrome Sync Storage. Previous mode values are migrated to Standard.
+The status control in the lower-right corner shows how many listings are hidden by any active filter. Click it to temporarily reveal all filtered listings; click again to hide them. This does not disable filtering or change preferences. Newly loaded listings are still evaluated. Changing the search phrase resets the temporary reveal state.
 
 ## Privacy
 
-The search phrase and listing titles are processed locally in your browser. The extension does not send this information to a developer-controlled server, use analytics, or include advertising. Preferences are stored with Chrome Sync Storage. See [PRIVACY_POLICY.md](PRIVACY_POLICY.md).
+Search phrases, listing titles, and seller feedback text are processed locally in your browser. The extension stores only filter preferences using Chrome Sync Storage. It does not send this information to a developer-controlled server, use analytics, or include advertising. See [PRIVACY_POLICY.md](PRIVACY_POLICY.md).
 
 ## Supported eBay sites
 
@@ -42,6 +45,6 @@ Search-result pages on eBay.com, eBay.de, eBay.co.uk, eBay.ca, eBay.com.au, eBay
 
 ## Limitations
 
-- Matching is based on listing titles, not descriptions, item specifics, images, or seller information.
-- Matching is literal after text normalization; it does not understand synonyms, semantics, or product compatibility.
-- eBay may change its page structure, requiring selector updates.
+- Title matching is literal after normalization; it does not understand synonyms, semantics, or product compatibility.
+- Seller filtering depends on eBay exposing feedback information in the result card and on the extension recognizing the relevant markup. Unknown seller data is not treated as zero.
+- eBay may change its page structure or localized text, requiring selector and parser maintenance.
