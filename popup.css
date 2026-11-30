@@ -1,10 +1,16 @@
 * { box-sizing: border-box; }
-body { width: 310px; margin: 0; padding: 16px; color: #222; font: 13px/1.45 Arial, sans-serif; }
+body { width: 340px; margin: 0; padding: 16px; color: #222; font: 13px/1.45 Arial, sans-serif; }
 h1 { margin: 0 0 14px; font-size: 17px; }
-.toggle { display: flex; align-items: center; gap: 8px; font-weight: 600; }
+h2 { margin: 0 0 10px; font-size: 14px; }
+.toggle, .filter-toggle { display: flex; align-items: flex-start; gap: 8px; font-weight: 600; }
 fieldset { margin: 15px 0 10px; padding: 10px; border: 1px solid #ddd; border-radius: 7px; }
 legend { padding: 0 4px; font-weight: 600; }
 fieldset label { display: block; margin: 8px 0; }
 input { accent-color: #3665f3; }
+.seller-filters { margin-top: 15px; padding-top: 13px; border-top: 1px solid #ddd; }
+.filter-toggle { margin: 11px 0 6px; }
+.threshold { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 0 0 10px 24px; color: #555; font-size: 12px; }
+.threshold input { width: 105px; padding: 4px 6px; border: 1px solid #bbb; border-radius: 5px; color: #222; font: inherit; }
+.threshold input:disabled { opacity: .5; }
 .hint { margin: 12px 0 0; color: #666; font-size: 12px; }
 #saved { min-height: 16px; margin-top: 8px; color: #237a3b; font-size: 11px; }
