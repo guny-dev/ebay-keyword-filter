@@ -1,6 +1,8 @@
 (() => {
   const HIDDEN = 'ekf-hidden';
   const CARD_SELECTORS = [
+    'li.su-item-card',
+    'li.s-item-card',
     'li.s-item',
     'li.s-card',
     '[data-testid="item-card"]',
@@ -60,7 +62,7 @@
   }
 
   function getTitle(card) {
-    const el = card.querySelector('.s-item__title, .s-card__title, [role="heading"], h3');
+    const el = card.querySelector('.su-item-card__title, .s-item__title, .s-card__title, [role="heading"], h3');
     return el?.innerText || el?.textContent || '';
   }
 
